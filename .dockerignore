@@ -1,0 +1,9 @@
+.git
+.idea
+.venv
+**/.env
+**/.env.*
+**/__pycache__
+**/node_modules
+client/dist
+*.log
