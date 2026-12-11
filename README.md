@@ -26,10 +26,8 @@ A web app for exchange students to find, organise and join trips (CS348 semester
 **Transactions:** each request is one transaction, with commit on success and rollback on any error. The isolation level is REPEATABLE READ, so the report's list and statistics read the same snapshot. Writes that depend on a trip's capacity or dates first lock the trip row (`SELECT ... FOR UPDATE`), so two people can't take the last spot at once. `server/concurrency_demo.py` shows this.
 
 ## AI Usage
-- **Tools:** Claude Code (Anthropic). _[Add any others you used, e.g. ChatGPT or Copilot.]_
-- **Tasks it helped with:** _[Stages 1–2: fill in.]_ Stage 3: choosing indexes and writing the EXPLAIN script, the concurrency test script, setting the isolation level, and the Google Cloud deployment (Dockerfile, Cloud SQL connection, gcloud commands).
-- **How I verified it:**
-  - I ran EXPLAIN on the real data. Some queries still use the primary key because the tables are small.
-  - I ran the SQL injection attempts and the concurrency test locally and on the live site.
-  - I checked the SQLAlchemy, PyMySQL and MySQL 8.0 documentation.
-  - I fixed things the AI got wrong. MySQL had already dropped an index the AI tried to drop, and PyMySQL escapes parameters on the client rather than using prepared statements.
+**Tools used:** I used ChatGPT and Claude Code. ChatGPT was mainly used for understanding concepts and debugging, while Claude Code was used more extensively during Stage 3.
+
+**What the AI assisted with:** During Stages 1–2, AI helped me with setting up SQLAlchemy models, writing SQL queries, implementing React components and fixing errors. In Stage 3, Claude Code helped identify queries that could benefit from indexes, write the indexing and concurrency test scripts, configure the transaction isolation level and prepare the cloud deployment files. It also helped with the deployment commands and drafting the documentation and demo script.
+
+**How I verified or modified the output:** I tested the generated code myself rather than simply accepting the AI's suggestions. For example, I ran `explain_indexes.py` on the actual database and checked which indexes MySQL used. I also investigated and corrected an issue with the suggested `DROP INDEX` statement after checking the MySQL documentation. I corrected the explanation of prepared statements using the PyMySQL documentation and personally ran the SQL injection and concurrency tests. Finally, I checked the explanations about isolation levels and locking against the MySQL documentation. Overall, I used AI to speed up development but still reviewed, tested and corrected its output myself.
